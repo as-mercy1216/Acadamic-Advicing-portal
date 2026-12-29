@@ -1,0 +1,33 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Academic Advising Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <header>
+      <img src="logo.jpg" alt="Arba Minch University logo" class="logo">
+      <p class="tag">&lt;/&gt; AMU Software Engineering</p>
+      <h1>Automated Prerequisite &amp; <span>Academic Advising</span> Portal</h1>
+      <div class="flow">
+        <b>Courses</b> → <b>Prerequisites</b> → <b>Advice</b>
+      </div>
+    </header>
+
+    <form method="post">
+      <label for="studentId">Student ID</label>
+      <input type="text" id="studentId" name="studentId" placeholder="Enter your student ID" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="Enter your password" required>
+
+      <button type="submit">Log in →</button>
+    </form>
+
+    <p class="footer">Student project · Software Engineering Tools and Practices</p>
+  </main>
+</body>
+</html>

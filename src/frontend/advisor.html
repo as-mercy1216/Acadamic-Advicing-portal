@@ -1,0 +1,32 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advisor</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <nav>
+    <span><img src="logo.jpg" alt="AMU logo"> Advisor</span>
+    <a href="login.html">Log out</a>
+  </nav>
+  <main>
+    <h1>Student request</h1>
+    <p>Sample Student: 6 completed, 1 failed</p>
+    <table>
+      <tr><th>Requested course</th><th>Check</th></tr>
+      <tr><td>Data Structures</td><td>Allowed</td></tr>
+      <tr><td>Mathematics II</td><td>Retake (failed)</td></tr>
+    </table>
+    <button class="button" onclick="decide('Approved')">Approve</button>
+    <button class="button" onclick="decide('Rejected')">Reject</button>
+    <p id="message"></p>
+  </main>
+  <script>
+    function decide(answer) {
+      document.getElementById("message").textContent = "Request " + answer;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Courses</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <nav>
+    <span><img src="logo.jpg" alt="AMU logo"> Advising Portal</span>
+    <a href="dashboard.html">Dashboard</a>
+  </nav>
+  <main>
+    <h1>Choose courses</h1>
+    <table>
+      <tr><th>Course</th><th>Status</th><th>Select</th></tr>
+      <tr><td>Data Structures</td><td>Allowed</td><td><input type="checkbox"></td></tr>
+      <tr><td>Database Systems</td><td>Allowed</td><td><input type="checkbox"></td></tr>
+      <tr><td>Mathematics II</td><td>Retake (failed)</td><td><input type="checkbox"></td></tr>
+      <tr><td>Mathematics III</td><td>Blocked: pass Mathematics II first</td><td><input type="checkbox" disabled></td></tr>
+      <tr><td>Algorithms</td><td>Blocked: pass Data Structures first</td><td><input type="checkbox" disabled></td></tr>
+    </table>
+    <button class="button" onclick="send()">Send to advisor</button>
+    <p id="message"></p>
+  </main>
+  <script>
+    function send() {
+      const picked = document.querySelectorAll("input:checked").length;
+      document.getElementById("message").textContent =
+        picked ? "Sent. Waiting for advisor approval." : "Select at least one course.";
+    }
+  </script>
+</body>
+</html>
