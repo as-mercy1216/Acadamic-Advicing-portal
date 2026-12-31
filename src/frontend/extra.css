@@ -1,0 +1,8 @@
+ .emoji { font-size: 56px; }
+.search, textarea { width: 100%; margin-top: 12px; padding: 12px 14px; font: inherit; background: white; border: 1px solid #d3e0f0; border-radius: 10px; }
+tr:hover td { background: #f6f9fd; }
+.button.danger { background: #c65b5b; }
+.button.small { margin: 0; padding: 6px 12px; font-size: 13px; }
+.chip { display: inline-block; margin: 8px 8px 0 0; padding: 6px 12px; font-size: 13px; background: #eaf2fc; border-radius: 20px; }
+.toast { position: fixed; right: 20px; bottom: 20px; padding: 14px 20px; color: white; background: #2f5785; border-radius: 12px; opacity: 0; transition: 0.3s; pointer-events: none; }
+.toast.show { opacity: 1; }

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advisor</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <nav>
+    <div class="brand"><img src="logo.jpg" alt="AMU logo">Advising Portal</div>
+    <p class="lab">MAIN</p>
+    <a href="advisor.html" class="on">Overview</a>
+    <p class="lab">ADVISING</p>
+    <a href="#request">Course request</a>
+    <a href="#profile">Student profile</a>
+    <div class="me"><b>Advisor</b><a href="login.html">Log out</a></div>
+  </nav>
+  <header>
+    <div><h1>Advisor overview</h1><p class="muted">Review course requests</p></div>
+    <input class="search" placeholder="Search courses">
+  </header>
+  <main>
+    <section class="stats">
+      <div class="card"><p class="muted">Students</p><p class="num">1</p><p class="muted">assigned to you</p></div>
+      <div class="card"><p class="muted">Pending</p><p class="num" id="pending">1</p><p class="muted">waiting for review</p></div>
+      <div class="card"><p class="muted">Approved</p><p class="num" id="approved">0</p><p class="muted">this session</p></div>
+      <div class="card"><p class="muted">Failed courses</p><p class="num">1</p><p class="muted">needs attention</p></div>
+    </section>
+    <div class="two">
+      <section class="card scroll" id="request">
+        <h3>Student request</h3>
+        <table>
+          <tr><th>Requested course</th><th>Check</th></tr>
+          <tr><td>Data Structures</td><td><span class="pass">Allowed</span></td></tr>
+          <tr><td>Mathematics II</td><td><span class="wait">Retake</span></td></tr>
+        </table>
+        <textarea id="advice" rows="3" placeholder="Write advice to the student" style="margin-top:12px"></textarea>
+        <button class="btn" id="approve">Approve</button>
+        <button class="btn red" id="reject">Reject</button>
+        <p id="message"></p>
+      </section>
+      <section class="card" id="profile">
+        <h3>Student profile</h3>
+        <p>6 completed</p>
+        <p>1 failed: Mathematics II</p>
+        <p style="margin-top:10px"><span class="wait" id="state">Pending</span></p>
+      </section>
+    </div>
+  </main>
+  <script>
+    // Search: hide table rows that do not match
+    const search = document.querySelector(".search");
+    search.oninput = () => {
+      document.querySelectorAll("table tr").forEach((row, i) => {
+        if (row.querySelector("th")) return;
+        row.hidden = !row.cells[0].textContent.toLowerCase().includes(search.value.toLowerCase());
+      });
+    };
+    function decide(answer, style) {
+      const state = document.getElementById("state");
+      state.textContent = answer;
+      state.className = style;
+      document.getElementById("pending").textContent = 0;
+      document.getElementById("approved").textContent = answer === "Approved" ? 1 : 0;
+      const advice = document.getElementById("advice").value;
+      document.getElementById("message").textContent =
+        "Request " + answer + (advice ? ". Your advice: " + advice : "");
+    }
+    document.getElementById("approve").onclick = () => decide("Approved", "pass");
+    document.getElementById("reject").onclick = () => decide("Rejected", "fail");
+  </script>
+</body>
+</html>

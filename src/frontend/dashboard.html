@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <nav>
+    <div class="brand"><img src="logo.jpg" alt="AMU logo">Advising Portal</div>
+    <p class="lab">MAIN</p>
+    <a href="dashboard.html" class="on">Dashboard</a>
+    <a href="courses.html">My courses</a>
+    <a href="dashboard.html#history">Course history</a>
+    <p class="lab">ADVISING</p>
+    <a href="courses.html#request">My requests</a>
+    <a href="dashboard.html#advisor">Contact advisor</a>
+    <div class="me"><b>Student</b><a href="login.html">Log out</a></div>
+  </nav>
+  <header>
+    <div><h1>Dashboard</h1><p class="muted">Welcome back</p></div>
+    <input class="search" placeholder="Search courses">
+  </header>
+  <main>
+    <section class="stats">
+      <div class="card"><p class="muted">Completed courses</p><p class="num">6</p><p class="muted">of 40 courses</p></div>
+      <div class="card"><p class="muted">Failed courses</p><p class="num">1</p><p class="muted">Retake needed</p></div>
+      <div class="card"><p class="muted">Available courses</p><p class="num">3</p><p class="muted">Ready to register</p></div>
+      <div class="card"><p class="muted">Advisor approval</p><p class="num">Pending</p><p class="muted">1 request</p></div>
+    </section>
+    <section class="card wide">
+      <h3>Prerequisite path</h3>
+      <p class="muted">A course unlocks only after you pass the one before it.</p>
+      <div class="path"><span class="pass">Programming I</span> &rarr; <span class="pass">Programming II</span> &rarr; <span class="wait">Data Structures</span> &rarr; <span class="fail">Algorithms</span></div>
+      <div class="path"><span class="pass">Mathematics I</span> &rarr; <span class="fail">Mathematics II</span> &rarr; <span class="fail">Mathematics III</span></div>
+      <span class="pass">Passed</span> <span class="wait">Available</span> <span class="fail">Failed or locked</span>
+    </section>
+    <div class="two">
+      <section class="card scroll" id="history">
+        <h3>Course history</h3>
+        <table>
+        <tr><th>Course</th><th>Result</th></tr>
+        <tr><td>Programming I</td><td><span class="pass">Passed</span></td></tr>
+        <tr><td>Programming II</td><td><span class="pass">Passed</span></td></tr>
+        <tr><td>Mathematics I</td><td><span class="pass">Passed</span></td></tr>
+        <tr><td>Mathematics II</td><td><span class="fail">Failed</span></td></tr>
+        <tr><td>Computer Systems</td><td><span class="pass">Passed</span></td></tr>
+        <tr><td>English</td><td><span class="pass">Passed</span></td></tr>
+        <tr><td>Physics</td><td><span class="pass">Passed</span></td></tr>
+        </table>
+      </section>
+      <div class="stack">
+        <section class="card"><h3>Program progress</h3><div class="bar"><div></div></div><p class="muted">15% completed</p></section>
+        <section class="card" id="advisor">
+          <h3>Your advisor</h3>
+          <p id="note">Need help choosing courses?</p>
+          <button class="btn" id="ask">Request advice</button>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script>
+    // Search: hide table rows that do not match
+    const search = document.querySelector(".search");
+    search.oninput = () => {
+      document.querySelectorAll("table tr").forEach((row, i) => {
+        if (row.querySelector("th")) return;
+        row.hidden = !row.cells[0].textContent.toLowerCase().includes(search.value.toLowerCase());
+      });
+    };
+    document.getElementById("ask").onclick = () => {
+      document.getElementById("note").textContent = "Request sent to your advisor";
+    };
+  </script>
+</body>
+</html>
