@@ -1,35 +1,66 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Courses</title>
+  <title>My Courses</title>
   <link rel="stylesheet" href="app.css">
 </head>
 <body>
   <nav>
-    <span><img src="logo.jpg" alt="AMU logo"> Advising Portal</span>
+    <div class="brand"><img src="logo.jpg" alt="AMU logo">Advising Portal</div>
+    <p class="lab">MAIN</p>
     <a href="dashboard.html">Dashboard</a>
+    <a href="courses.html" class="on">My courses</a>
+    <a href="dashboard.html#history">Course history</a>
+    <p class="lab">ADVISING</p>
+    <a href="courses.html#request">My requests</a>
+    <a href="dashboard.html#advisor">Contact advisor</a>
+    <div class="me"><b>Student</b><a href="login.html">Log out</a></div>
   </nav>
+  <header>
+    <div><h1>My courses</h1><p class="muted">Select courses for this semester</p></div>
+    <input class="search" placeholder="Search courses">
+  </header>
   <main>
-    <h1>Choose courses</h1>
-    <table>
-      <tr><th>Course</th><th>Status</th><th>Select</th></tr>
-      <tr><td>Data Structures</td><td>Allowed</td><td><input type="checkbox"></td></tr>
-      <tr><td>Database Systems</td><td>Allowed</td><td><input type="checkbox"></td></tr>
-      <tr><td>Mathematics II</td><td>Retake (failed)</td><td><input type="checkbox"></td></tr>
-      <tr><td>Mathematics III</td><td>Blocked: pass Mathematics II first</td><td><input type="checkbox" disabled></td></tr>
-      <tr><td>Algorithms</td><td>Blocked: pass Data Structures first</td><td><input type="checkbox" disabled></td></tr>
-    </table>
-    <button class="button" onclick="send()">Send to advisor</button>
-    <p id="message"></p>
+    <section class="stats">
+      <div class="card"><p class="muted">Available</p><p class="num">2</p><p class="muted">new courses</p></div>
+      <div class="card"><p class="muted">Retake</p><p class="num">1</p><p class="muted">failed course</p></div>
+      <div class="card"><p class="muted">Locked</p><p class="num">2</p><p class="muted">prerequisite missing</p></div>
+      <div class="card"><p class="muted">Selected</p><p class="num" id="count">0</p><p class="muted">for your request</p></div>
+    </section>
+    <section class="card wide scroll" id="request">
+      <h3>Choose courses</h3>
+      <p class="muted">Only courses with passed prerequisites can be selected.</p>
+      <table>
+        <tr><th>Course</th><th>Prerequisite</th><th>Status</th><th>Select</th></tr>
+        <tr><td>Data Structures</td><td>Programming II</td><td><span class="pass">Allowed</span></td><td><input type="checkbox" style="width:auto"></td></tr>
+        <tr><td>Database Systems</td><td>Computer Systems</td><td><span class="pass">Allowed</span></td><td><input type="checkbox" style="width:auto"></td></tr>
+        <tr><td>Mathematics II</td><td>Mathematics I</td><td><span class="wait">Retake</span></td><td><input type="checkbox" style="width:auto"></td></tr>
+        <tr><td>Mathematics III</td><td>Mathematics II</td><td><span class="fail">Locked</span></td><td>&mdash;</td></tr>
+        <tr><td>Algorithms</td><td>Data Structures</td><td><span class="fail">Locked</span></td><td>&mdash;</td></tr>
+      </table>
+      <button class="btn" id="send">Send to advisor</button>
+      <p id="message"></p>
+    </section>
   </main>
   <script>
-    function send() {
-      const picked = document.querySelectorAll("input:checked").length;
+    // Search: hide table rows that do not match
+    const search = document.querySelector(".search");
+    search.oninput = () => {
+      document.querySelectorAll("table tr").forEach((row, i) => {
+        if (row.querySelector("th")) return;
+        row.hidden = !row.cells[0].textContent.toLowerCase().includes(search.value.toLowerCase());
+      });
+    };
+    const picked = () => document.querySelectorAll("input[type=checkbox]:checked").length;
+    document.querySelector("table").onchange = () => {
+      document.getElementById("count").textContent = picked();
+    };
+    document.getElementById("send").onclick = () => {
       document.getElementById("message").textContent =
-        picked ? "Sent. Waiting for advisor approval." : "Select at least one course.";
-    }
+        picked() ? "Sent. Waiting for advisor approval." : "Select at least one course.";
+    };
   </script>
 </body>
 </html>

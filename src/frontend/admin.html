@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <nav>
+    <div class="brand"><img src="logo.jpg" alt="AMU logo">Advising Portal</div>
+    <p class="lab">MAIN</p>
+    <a href="admin.html" class="on">Overview</a>
+    <a href="#courses">Courses</a>
+    <a href="#add">Add a course</a>
+    <div class="me"><b>Admin</b><a href="login.html">Log out</a></div>
+  </nav>
+  <header>
+    <div><h1>Course management</h1><p class="muted">Courses and prerequisite rules</p></div>
+    <input class="search" placeholder="Search courses">
+  </header>
+  <main>
+    <section class="stats">
+      <div class="card"><p class="muted">Courses</p><p class="num" id="total">0</p><p class="muted">in the list</p></div>
+      <div class="card"><p class="muted">Rules</p><p class="num" id="rules">0</p><p class="muted">prerequisites</p></div>
+      <div class="card"><p class="muted">Students</p><p class="num">1</p><p class="muted">registered</p></div>
+      <div class="card"><p class="muted">Advisors</p><p class="num">1</p><p class="muted">registered</p></div>
+    </section>
+    <div class="two">
+      <section class="card scroll" id="courses">
+        <h3>Courses</h3>
+        <table id="list"><tr><th>Course</th><th>Prerequisite</th><th>Action</th></tr></table>
+      </section>
+      <section class="card" id="add">
+        <h3>Add a course</h3>
+        <form>
+          <input id="name" placeholder="Course name" required>
+          <input id="needs" placeholder="Prerequisite (optional)">
+          <button class="btn">Add course</button>
+        </form>
+      </section>
+    </div>
+  </main>
+  <script>
+    // Search: hide table rows that do not match
+    const search = document.querySelector(".search");
+    search.oninput = () => {
+      document.querySelectorAll("table tr").forEach((row, i) => {
+        if (row.querySelector("th")) return;
+        row.hidden = !row.cells[0].textContent.toLowerCase().includes(search.value.toLowerCase());
+      });
+    };
+    const table = document.getElementById("list");
+    function count() {
+      const rows = [...table.rows].slice(1);
+      document.getElementById("total").textContent = rows.length;
+      document.getElementById("rules").textContent =
+        rows.filter(r => r.cells[1].textContent !== "None").length;
+    }
+    function addRow(name, needs) {
+      const row = table.insertRow();
+      row.insertCell().textContent = name;
+      row.insertCell().textContent = needs || "None";
+      const button = document.createElement("button");
+      button.textContent = "Delete";
+      button.className = "btn red";
+      button.onclick = () => { row.remove(); count(); };
+      row.insertCell().append(button);
+      count();
+    }
+    document.querySelector("form").onsubmit = event => {
+      event.preventDefault();
+      addRow(document.getElementById("name").value, document.getElementById("needs").value);
+      event.target.reset();
+    };
+    addRow("Data Structures", "Programming II");
+    addRow("Mathematics III", "Mathematics II");
+  </script>
+</body>
+</html>
